@@ -6,13 +6,13 @@
 
 ## USE_IONIZATION = 0;
 
-Value options \
-0: Ionization and recombination are turned off. \
-1: Ionization and recombination are turned on. 
+Value options:
+- 0: Ionization and recombination off
+- 1: Ionization and recombination on
 
 If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment should fall into the `impurityParticleSource` section. 
 
-```
+```ruby
     ionization =
     {
         fileString = "ADAS_Rates_W.nc";
@@ -38,13 +38,13 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
 
 ## USEPERPDIFFUSION = 0;
 
-Value options \
-0: Anomalous perpendicular diffusion is turned off. \
-1: Anomalous perpendicular diffusion is turned on. 
+Value options:
+- 0: Anomalous perpendicular diffusion off
+- 1: Anomalous perpendicular diffusion on
 
 If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. The diffusion segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
 
-```
+```ruby
     Diffusion = 
         {    
         Dperp = 0.3;
