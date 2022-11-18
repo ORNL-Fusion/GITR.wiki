@@ -22,7 +22,6 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         DensGridVarName = "gridDensity_Ionization";
         CoeffVarName = "IonizationRateCoeff";
     }
-
     recombination =
     {
         fileString = "ADAS_Rates_W.nc";
