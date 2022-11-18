@@ -22,7 +22,7 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         TempGridVarName = "gridTemperature_Ionization";
         DensGridVarName = "gridDensity_Ionization";
         CoeffVarName = "IonizationRateCoeff";
-    }
+    };
 
     recombination =
     {
@@ -33,16 +33,29 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         TempGridVarName = "gridTemperature_Recombination";
         DensGridVarName = "gridDensity_Recombination";
         CoeffVarName = "RecombinationRateCoeff";
-    }
+    };
 ```
 
 ## USEPERPDIFFUSION = 0;
 
 Value option \
-0: Anomalous perpendicular diffusion is turned off. 
+0: Anomalous perpendicular diffusion is turned off. \
 1: Anomalous perpendicular diffusion is turned on. 
 
-If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. Here is The diffusion coefficient segment belongs 
+If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. The diffusion segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```
+    Diffusion = 
+        {    
+        Dperp = 0.3;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        variableString = "ni";
+        };
+```
 
 # Geometry
 
