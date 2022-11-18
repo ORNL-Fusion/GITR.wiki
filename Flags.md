@@ -10,7 +10,7 @@ Value options \
 0: Ionization and recombination are turned off. \
 1: Ionization and recombination are turned on. 
 
-If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. 
+If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment should fall into the `impurityParticleSource` section. 
 
 ```
     ionization =
@@ -35,6 +35,14 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         CoeffVarName = "RecombinationRateCoeff";
     }
 ```
+
+## USEPERPDIFFUSION = 0;
+
+Value option \
+0: Anomalous perpendicular diffusion is turned off. 
+1: Anomalous perpendicular diffusion is turned on. 
+
+If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. Here is The diffusion coefficient segment belongs 
 
 # Geometry
 
