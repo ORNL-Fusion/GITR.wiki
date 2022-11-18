@@ -6,9 +6,9 @@
 
 ## USE_IONIZATION = 0;
 
-Value options
-0: Ionization and recombination are turned off. 
-1: Ionization and recombination are turned on. 
+Value options \n
+0: Ionization and recombination are turned off. \n
+1: Ionization and recombination are turned on. \n
 
 If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. 
 
