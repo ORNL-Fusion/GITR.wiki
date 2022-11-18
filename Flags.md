@@ -4,7 +4,7 @@
 
 # Operators
 
-### USE_IONIZATION = 0;
+## USE_IONIZATION = 0;
 
 Value options \
 0: Ionization and recombination are turned off. \
