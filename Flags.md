@@ -12,7 +12,8 @@ Value options
 
 If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. 
 
-`    ionization =
+```
+    ionization =
     {
         fileString = "ADAS_Rates_W.nc";
         TempGridString = "n_Temperatures_Ionize";
@@ -22,6 +23,7 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         DensGridVarName = "gridDensity_Ionization";
         CoeffVarName = "IonizationRateCoeff";
     }
+
     recombination =
     {
         fileString = "ADAS_Rates_W.nc";
@@ -31,7 +33,8 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
         TempGridVarName = "gridTemperature_Recombination";
         DensGridVarName = "gridDensity_Recombination";
         CoeffVarName = "RecombinationRateCoeff";
-    }`
+    }
+```
 
 # Geometry
 
