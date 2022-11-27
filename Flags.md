@@ -41,6 +41,7 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
 Value options:
 - 0: Anomalous perpendicular diffusion off
 - 1: Anomalous perpendicular diffusion on
+- 2: Anomalous perpendicular diffusion on and takes care of magnetic field curvature
 
 If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. The diffusion segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
 
