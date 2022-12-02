@@ -10,12 +10,12 @@ Value options:
 - 0: Ionization and recombination off
 - 1: Ionization and recombination on
 
-If ionization and recombination are turned on, GITR expects reaction coefficients. The most common input file for this is a NetCDF file containing coefficients from ADAS. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment should fall into the `impurityParticleSource` section. 
+If ionization and recombination are turned on, GITR expects reaction coefficients in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing coefficients from ADAS, typically called `ADAS_Rates.nc` or something similar. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment should fall into the `impurityParticleSource` section. 
 
 ```ruby
     ionization =
     {
-        fileString = "ADAS_Rates_W.nc";
+        fileString = "ADAS_Rates.nc";
         TempGridString = "n_Temperatures_Ionize";
         DensGridString = "n_Densities_Ionize";
         nChargeStateString = "n_ChargeStates_Ionize";
@@ -26,7 +26,7 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
 
     recombination =
     {
-        fileString = "ADAS_Rates_W.nc";
+        fileString = "ADAS_Rates.nc";
         TempGridString = "n_Temperatures_Recombine";
         DensGridString = "n_Densities_Recombine";
         nChargeStateString = "n_ChargeStates_Recombine";
@@ -43,7 +43,7 @@ Value options:
 - 1: Anomalous perpendicular diffusion on
 - 2: Anomalous perpendicular diffusion on and takes care of magnetic field curvature
 
-If anomalous perpendicular diffusion is turned on, GITR expects an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. The diffusion segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+If anomalous perpendicular diffusion is turned on, GITR expects `Dperp`, an anomalous perpendicular diffusion coefficient in `gitrInput.cfg`. The `Diffusion` segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
 
 ```ruby
     Diffusion = 
@@ -58,6 +58,70 @@ If anomalous perpendicular diffusion is turned on, GITR expects an anomalous per
         };
 ```
 
+## USECOULOMBCOLLISIONS = 0;
+
+Value options:
+- 0: Fokker-Planck Coulomb collisions off
+- 1: Fokker-Planck Coulomb collisions on
+
+## USETHERMALFORCE = 0;
+
+Value options:
+- 0: Thermal gradient force correction off
+- 1: Thermal gradient force correction off
+
+## USESHEATHEFIELD = 0;
+
+Value options:
+- 0: Brooks model of the sheath electric field used internally by GITR off
+- 1: Brooks model of the sheath electric field used internally by GITR on
+
+## USESURFACEMODEL = 0;
+
+Value options:
+- 0: Self-sputtering and reflection off
+- 1: Self-sputtering and reflection on
+
+If self-sputtering and reflection are turned on, GITR expects self-sputtering and reflection yields in `gitrInput.cfg`. This is inclusive to multi-species simulations. The most common input file for this is a NetCDF file containing coefficients from Fractal TRIDYN or RustBCA, typically called `ftridynSelf.nc`. Here is an example section to achieve this in your `gitrInput.cfg` file. This section is standalone. 
+
+```ruby
+surfaceModel = 
+{
+    fileString = "ftridynSelf.nc";
+    nEsputtRefCoeffString = "nE";
+    nAsputtRefCoeffString = "nA";
+    nEsputtRefDistInString = "nE";
+    nAsputtRefDistInString = "nA";
+    nEsputtRefDistOutString = "nEdistBins";
+    nEsputtRefDistOutStringRef = "nEdistBinsRef";
+    nAsputtRefDistOutString = "nAdistBins";
+    E_sputtRefCoeff = "E";
+    A_sputtRefCoeff = "A";
+    E_sputtRefDistIn = "E";
+    A_sputtRefDistIn = "A";
+    E_sputtRefDistOut = "eDistEgrid";
+    E_sputtRefDistOutRef = "eDistEgridRef";
+    Aphi_sputtRefDistOut = "phiGrid";
+    Atheta_sputtRefDistOut = "thetaGrid";
+    sputtYldString = "spyld";
+    reflYldString = "rfyld";
+    EDist_Y = "energyDist";
+    AphiDist_Y = "cosXDist";
+    AthetaDist_Y = "cosYDist";
+    EDist_R = "energyDistRef";
+    AphiDist_R = "cosXDistRef";
+    AthetaDist_R = "cosYDistRef";
+}
+```
+
+## USE_SURFACE_POTENTIAL = 0;
+
+Value options:
+- 0: Biased surface potential on
+- 1: Biased surface potential off
+
+If a biased surface potential is turned on, GITR expects ##### in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing ##### from #####, typically called `#####.nc`. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `#####` section and utilizes the `#####.nc` file. 
+
 # Geometry
 
 # Vector Field Interpolators
@@ -65,3 +129,11 @@ If anomalous perpendicular diffusion is turned on, GITR expects an anomalous per
 # File IO
 
 # Monte Carlo 
+
+Format for copypasting:
+
+Value options:
+- 0: 
+- 1: 
+
+If ##### is turned on, GITR expects ##### in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing ##### from #####, typically called `#####.nc`. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `#####` section and utilizes the `#####.nc` file. 
