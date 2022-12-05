@@ -127,12 +127,20 @@ If a biased surface potential is turned on, GITR expects ##### in `gitrInput.cfg
 ## USECYLSYMM = 0;
 
 Value options:
-- 0: 3D (r,y,z) rectangular cartesian space with cylindrical symmetry off
-- 1: 3D (r,t,z) toroidal space with cylindrical symmetry in the toroidal direction on
+- 0: Extrude into a 3D (r,y,z) rectangular cartesian space
+- 1: Extrude into a 3D (r,t,z) toroidal space with cylindrical symmetry in the toroidal direction
 
 Given a 2D geometry and 2D plasma profiles, `USECYLSYMM` will extrude both into 3D space, depending on whether a `0` or a `1` is assigned. If a 3D geometry is defined, `USECYLSYMM` will not override it. If 3D plasma profiles are defined, `USECYLSYMM` will not override them. 
 
 # Vector Field Interpolators
+
+## BFIELD_INTERP = 0;
+
+Value options:
+- 0: Use dummy B-field values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for Br, Bt, and Bz in the (r,z) dimensions from `bfield.nc` 
+
+If ##### is turned on, GITR expects ##### in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing ##### from #####, typically called `#####.nc`. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `#####` section and utilizes the `#####.nc` file. 
 
 # File IO
 
