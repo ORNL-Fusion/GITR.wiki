@@ -127,8 +127,8 @@ If a biased surface potential is turned on, GITR expects ##### in `gitrInput.cfg
 ## USECYLSYMM = 0;
 
 Value options:
-- 0: Extrude into a 3D (r,y,z) rectangular cartesian space
-- 1: Extrude into a 3D (r,t,z) toroidal space with cylindrical symmetry in the toroidal direction
+- 0: Extrude into a 3D (r,z,y) rectangular cartesian space
+- 1: Extrude into a 3D (r,z,t) toroidal space with cylindrical symmetry in the toroidal direction
 
 Given a 2D geometry and 2D plasma profiles, `USECYLSYMM` will extrude both into 3D space, depending on whether a `0` or a `1` is assigned. If a 3D geometry is defined, `USECYLSYMM` will not override it. If 3D plasma profiles are defined, `USECYLSYMM` will not override them. 
 
@@ -139,8 +139,32 @@ Given a 2D geometry and 2D plasma profiles, `USECYLSYMM` will extrude both into 
 Value options:
 - 0: Use dummy B-field values defined in `gitrInput.cfg` 
 - 2: Interpolate 2D values for Br, Bt, and Bz in the (r,z) dimensions from `bfield.nc` 
+- 3: Interpolate 3D values for Br, Bt, and Bz in the (r,z,y) or (r,z,t) dimensions from `bfield.nc` 
 
-If ##### is turned on, GITR expects ##### in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing ##### from #####, typically called `#####.nc`. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `#####` section and utilizes the `#####.nc` file. 
+GITR always expects B-field values in `gitrInput.cfg`. 
+
+The first section consists of 3 lines that define B-field dummy constants `r`, `z`, and `y`, which are defaulted to 0. If `BFIELD_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate B-field values from `bfield.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `bfield.nc` file. 
+
+```ruby
+    Bfield =
+        {
+        r = 0.0;
+        z = 0.0;
+        y = 0.0;
+        fileString = "bField.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        rString = "br";
+        zString = "bz";
+        yString = "bt";
+        interpolation = 2;
+        filename = "Bfield_output";
+        value = 1.0;
+        variable_name = "Bfield_output";
+        };
+```
 
 # File IO
 
