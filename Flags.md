@@ -117,10 +117,10 @@ surfaceModel =
 ## USE_SURFACE_POTENTIAL = 0;
 
 Value options:
-- 0: Biased surface potential on
-- 1: Biased surface potential off
+- 0: Uses inbuilt Debye Sheath model in GITR
+- 1: Uses specified surface potentials (specified in gitrGeometryPointPlane3d.cfg )
 
-If a biased surface potential is turned on, GITR expects ##### in `gitrInput.cfg`. The most common input file for this is a NetCDF file containing ##### from #####, typically called `#####.nc`. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `#####` section and utilizes the `#####.nc` file. 
+If USE_SURFACE_POTENTIAL = 0, it uses Debye sheath model built in GITR and overrides any other specified surface  potentials. However, in some cases where surface potentials are specified externally (e.g.  RF rectified sheath potentials) in gitrGeometryPointPlane3d.cfg as an input preprocessing, this flag is set to 1. 
 
 # Geometry
 
