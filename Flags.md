@@ -324,6 +324,12 @@ The first section consists of 6 lines that define dummy constants `gradTeR`, `gr
 
 # Monte Carlo 
 
+## FIXED_SEEDS = 1;
+
+Value options:
+- 0: Uses random seeds
+- 1: Uses fixed seeds
+
 Format for copypasting:
 
 Value options:
