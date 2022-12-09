@@ -118,9 +118,9 @@ surfaceModel =
 
 Value options:
 - 0: Uses inbuilt Debye Sheath model in GITR
-- 1: Uses specified surface potentials (specified in gitrGeometryPointPlane3d.cfg )
+- 1: Uses specified surface potentials (specified in `gitrGeometryPointPlane3d.cfg`)
 
-If USE_SURFACE_POTENTIAL = 0, it uses Debye sheath model built in GITR and overrides any other specified surface  potentials. However, in some cases where surface potentials are specified externally (e.g.  RF rectified sheath potentials) in gitrGeometryPointPlane3d.cfg as an input preprocessing, this flag is set to 1. 
+If `USE_SURFACE_POTENTIAL = 0`, it uses the Debye sheath model built in GITR and overrides any other specified surface potentials. However, in some cases where surface potentials are specified externally (e.g. RF rectified sheath potentials) in `gitrGeometryPointPlane3d.cfg` as an input preprocessing, this flag is set to 1. 
 
 # Geometry
 
@@ -136,6 +136,8 @@ Given a 2D geometry and 2D plasma profiles, `USECYLSYMM` will extrude both into 
 
 ## BFIELD_INTERP = 0;
 
+Units: T
+
 Value options:
 - 0: Use dummy B-field values defined in `gitrInput.cfg` 
 - 2: Interpolate 2D values for Br, Bt, and Bz in the (r,z) dimensions from `bfield.nc` 
@@ -143,7 +145,7 @@ Value options:
 
 GITR always expects B-field values in `gitrInput.cfg`. 
 
-The first section consists of 3 lines that define B-field dummy constants `r`, `z`, and `y`, which are defaulted to 0. If `BFIELD_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate B-field values from `bfield.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `bfield.nc` file. 
+The first section consists of 3 lines that define B-field dummy constants `r`, `z`, and `y`, which correspond to Br, Bz, and By and default to 0. If `BFIELD_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate B-field values from `bfield.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `bfield.nc` file. 
 
 ```ruby
     Bfield =
@@ -164,6 +166,158 @@ The first section consists of 3 lines that define B-field dummy constants `r`, `
         value = 1.0;
         variable_name = "Bfield_output";
         };
+```
+
+## EFIELD_INTERP = 0;
+
+Units: V
+
+Value options:
+- 0: Use dummy E-field values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for Er, Et, and Ez in the (r,z) dimensions from `profiles.nc` 
+- 3: Interpolate 3D values for Er, Et, and Ez in the (r,z,y) or (r,z,t) dimensions from `profiles.nc` 
+
+The first section consists of 3 lines that define E-field dummy constants `Er`, `Ez`, and `Ey`, which default to 0. If `EFIELD_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate E-field values from `profiles.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```ruby
+    Efield = 
+        {
+        Er = 0.0;
+        Ez = 0.0;
+        Et = 0.0;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        radialComponentString = "Er";
+        axialComponentString = "Ez";
+        toroidalComponentString = "Et";
+        }
+```
+
+## PRESHEATH_INTERP = 0;
+
+Units: V
+
+Value options:
+- 0: Use dummy presheath E-field values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D presheath E-field values in the (r,z) dimensions
+- 3: Interpolate 3D presheath E-field values in the (r,z,y) or (r,z,t) dimensions
+
+## DENSITY_INTERP = 0;
+
+Units: m-3
+
+Value options:
+- 0: Use dummy ni and ne density values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for ni and ne in the (r,z) dimensions from `profiles.nc` 
+- 3: Interpolate 3D values for ni and ne in the (r,z,y) or (r,z,t) dimensions from `profiles.nc` 
+
+The first section consists of 2 lines that define dummy constants `ni` and `ne`, which default to 1.0E+19 m-3. If `DENSITY_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate density values from `profiles.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```ruby
+    Density = 
+        {    
+        ni = 1.0E+19;
+        ne = 1.0E+19;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        IonDensityString = "ni";
+        ElectronDensityString = "ne";
+        };
+```
+
+## TEMP_INTERP = 0;
+
+Units: eV
+
+Value options:
+- 0: Use dummy Ti and Te density values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for Ti and Te in the (r,z) dimensions from `profiles.nc` 
+- 3: Interpolate 3D values for Ti and Te in the (r,z,y) or (r,z,t) dimensions from `profiles.nc` 
+
+The first section consists of 2 lines that define dummy constants `Ti` and `Te`, which default to 10 eV. If `TEMP_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate temperature values from `profiles.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```ruby
+    Temperature = 
+        {    
+        ti = 10.0;
+        te = 10.0;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        IonTempString = "ti";
+        ElectronTempString = "te";
+        };
+```
+
+## FLOWV_INTERP = 0;
+
+Units: m/s
+
+Value options:
+- 0: Use dummy flow velocity values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for flowVr, flowVy, and flowVz in the (r,z) dimensions from `profiles.nc` 
+- 3: Interpolate 3D values for flowVr, flowVy, and flowVz in the (r,z,y) or (r,z,t) dimensions from `profiles.nc` 
+
+The first section consists of 3 lines that define dummy constants `flowVr`, `flowVy`, and `flowVz`, which default to 0. If `FLOWV_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate flow velocity values from `profiles.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```ruby
+    FlowVelocity = 
+        {    
+        interpolatorNumber = 0;
+        flowVr = 0.0;
+        flowVy = 0.0;
+        flowVz = 0.0;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        flowVrString = "vr";
+        flowVzString = "vz";
+        flowVtString = "vp";
+        };
+```
+
+## GRADT_INTERP = 0;
+
+Units: eV/m
+
+Value options:
+- 0: Use dummy temperature gradient values defined in `gitrInput.cfg` 
+- 2: Interpolate 2D values for temperature gradient values in the (r,z) dimensions from `profiles.nc` 
+- 3: Interpolate 3D values for temperature gradient values in the (r,z,y) or (r,z,t) dimensions from `profiles.nc` 
+
+The first section consists of 6 lines that define dummy constants `gradTeR`, `gradTeY`, `gradTeZ`, `gradTiR`, `gradTiY`, and `gradTiZ`, which default to 0. If `GRADT_INTERP` is set to 0, this will activate these constants to be applied across either the (r,z,y) or (r,z,t) dimensions, depending on the value of `USECYLSYMM`. The second section defines expected variable names for GITR to interpolate flow velocity values from `profiles.nc`. This section should not be changed. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `backgroundPlasmaProfiles` section and utilizes the `profiles.nc` file. 
+
+```ruby
+    gradT = 
+        {    
+        gradTeR = 0;
+        gradTeY = 0;
+        gradTeZ = 0;
+        gradTiR = 0;
+        gradTiY = 0;
+        gradTiZ = 0;
+        fileString = "profiles.nc";
+        gridNrString = "nR";
+        gridNzString = "nZ";
+        gridRString = "r";
+        gridZString = "z";
+        gradTiRString = "gradTiR";
+        gradTiYString = "gradTiY";
+        gradTiZString = "gradTiZ";
+        gradTeRString = "gradTeR";
+        gradTeYString = "gradTeY";
+        gradTeZString = "gradTeZ";
+        }
 ```
 
 # File IO
