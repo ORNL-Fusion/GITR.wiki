@@ -330,7 +330,7 @@ Value options:
 - 0: Uses random seeds
 - 1: Uses fixed seeds
 
-Format for copypasting:
+## Format for copypasting:
 
 Value options:
 - 0: 
