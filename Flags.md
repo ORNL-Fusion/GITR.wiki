@@ -38,6 +38,8 @@ If ionization and recombination are turned on, GITR expects reaction coefficient
 
 ## USEPERPDIFFUSION = 0;
 
+Units: m^2/s
+
 Value options:
 - 0: Anomalous perpendicular diffusion off
 - 1: Anomalous perpendicular diffusion on
