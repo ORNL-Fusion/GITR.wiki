@@ -1,0 +1,1 @@
+densityChargeBins = number charge states on which to collect data. Output size will always be densityChargeBins + 1 (number of charge states as specified + the summation)

@@ -1,1 +1,0 @@
-nBins = charge states on which to collect data
