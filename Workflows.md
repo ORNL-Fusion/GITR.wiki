@@ -3,7 +3,8 @@
 GITR can be used as the impurity transport component for WALLDYN. In this case, GITR provides transfer matrices for various surfaces (or surface groupings), which WALLDYN uses to perform the flux balance in the system, including interaction zone erosion, deposition, and material mixing. 
 
 ![](https://github.com/ORNL-Fusion/GITR/blob/main/images/al1.png)
-Figure 1. Example transfer matrix for Aluminum generated for use in WALLDYN
+
+**Figure 1.** Example transfer matrix for Aluminum generated for use in WALLDYN
 
 This section will provide instructions on how to formulate inputs, execute, and process GITR outputs to provide the inputs for WALLDYN.
 
