@@ -8,7 +8,7 @@ GITR can be used as the impurity transport component for WALLDYN. In this case, 
 
 This section will provide instructions on how to formulate inputs, execute, and process GITR outputs to provide the inputs for WALLDYN.
 
-_NOTE: This workflow does not make use of the GITR surface model. So files for material sputtering and reflection are not needed._
+_NOTE: This workflow does not make use of the GITR surface model. So files for material sputtering and reflection are not needed. Be sure to set flag USESURFACEMODEL=0 in gitrInput.cfg._
 
 1. Create either a 2D geometry or 3D geometry input file that represents the system to be modeled.
 2. Generate any 2D or 3D plasma profiles (and fields) to be input to the simulation.
