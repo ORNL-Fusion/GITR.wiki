@@ -4,4 +4,6 @@ Welcome to the GITR wiki!
 
 [Flags](Flags)
 
+[Geometry](Geometry)
+
 [Workflows](Workflows)
