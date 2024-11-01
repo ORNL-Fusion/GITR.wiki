@@ -1,0 +1,1 @@
+These are some commonly seen errors when installing or using GITR. Please refer to this page first before contacting the GITR devs. 
