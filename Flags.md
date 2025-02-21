@@ -359,4 +359,24 @@ If ##### is turned on, GITR expects ##### in `gitrInput.cfg`. The most common in
 
 # Developer Guide for Configuration Flags
 
-The file include/config_interface.h and src/config_interface.cpp contain the classes used to parse configuration flags. The input file gitrInput.cfg is in libconfig format, which is intended to be parsed by a software packaged called libconfig. The class called "libconfig_string_query" defines member functions that retrieve the value from a key/value pair found in a libconfig file. A libconfig_string_query class object is attached to a single libconfig file. The "flags" class defined in the include/config_interface.h uses a libconfig_string_query class in its constructor to fetch configuration flags from the "flags" section of the gitrInput.cfg input file. The "flags" class only contains integers as member variables. These integers represent the values of the corresponding flags in the gitrInput.cfg file. The value of each integer flag defined in the class as a member variable is set in the class constructor by querying the libconfig file using the libconfig_string_query class described above. A flags class object is defined at the beginning of src/gitr.cpp and is passed by value to any thrust functors that need to consult configuration options for control flow. Adding a new flag requires modifying the flags class to add a new integer member variable to represent the value of the new configuration flag, and then modifying the class constructor to set the value of that member variable to the value that is given for it in the input file. The value in the input file can be obtained by using the libconfig_string_query class similarly to the other flags in the constructor. Non-integral data types such as strings cannot be member variables in the flags class. This is because the flags object is intended to be passed by value on the stack to thrust functions, which transfer their parameters to the device. Thrust does not support passing non-integral data types in classes to the device.
+## relevant files:
+
+these files:
+
+> include/config_interfaace.h
+> src/config_interface.cpp
+
+define these classes:
+
+> libconfig_string_query
+> flags
+
+for parsing the "flags" section of gitrInput.cfg
+
+## Description of functionality:``
+
+The file include/config_interface.h and src/config_interface.cpp contain the classes used to parse configuration flags. The input file gitrInput.cfg is in libconfig format, which is intended to be parsed by a software packaged called libconfig. The class called "libconfig_string_query" defines member functions that retrieve the value from a key/value pair found in a libconfig file. A libconfig_string_query class object is attached to a single libconfig file. The "flags" class defined in the include/config_interface.h uses a libconfig_string_query class in its constructor to fetch configuration flags from the "flags" section of the gitrInput.cfg input file. The "flags" class only contains integers as member variables. These integers represent the values of the corresponding flags in the gitrInput.cfg file. The value of each integer flag defined in the class as a member variable is set in the class constructor by querying the libconfig file using the libconfig_string_query class described above. A flags class object is defined at the beginning of src/gitr.cpp and is passed by value to any thrust functors that need to consult configuration options for control flow. 
+
+## How to add or remove GITR configuration flags:
+
+Adding a new flag requires modifying the `flags` class to add a new integer member variable to represent the value of the new configuration flag, and then modifying the class constructor to set the value of that member variable to the value that is given for it in the input file. The value in the input file can be obtained by using the `libconfig_string_query` class similarly to the other flags in the constructor. Non-integral data types such as strings cannot be member variables in the flags class. This is because the flags object is intended to be passed by value on the stack to thrust functions, which transfer their parameters to the device. **Thrust does not support passing non-integral data types in classes to the device.**
