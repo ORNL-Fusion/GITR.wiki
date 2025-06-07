@@ -330,6 +330,24 @@ Value options:
 - 0: Does not record or produce erosion and deposition data where surface=1 in the geometry input config file
 - 1: Records and produces erosion and deposition data in `output/surface.nc` for line segments where surface=1 in the geometry input config file
 
+If FLUX_EA is turned on, GITR expects a `flux` section in `gitrInput.cfg` that contains the energy and angle bins, so that `surface.nc` can include the outgoing energy, sputtering, and reflection distributions. Here is an example segment to achieve this in your `gitrInput.cfg` file. This segment belongs inside the `surfaces` section. 
+
+```ruby
+    surfaces =
+    {
+        useMaterialSurfaces=1;
+        flux =
+        {
+            nE=1000;
+            E0 = 0.0;
+            E = 10000.0;
+            nA = 90;
+            A0 = 0.0;
+            A = 90.0;
+        }
+    }
+```
+
 # Monte Carlo 
 
 ## FIXED_SEEDS = 1;
