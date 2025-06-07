@@ -324,6 +324,12 @@ The first section consists of 6 lines that define dummy constants `gradTeR`, `gr
 
 # File IO
 
+## FLUX_EA = 1;
+
+Value options:
+- 0: Does not record or produce erosion and deposition data where surface=1 in the geometry input config file
+- 1: Records and produces erosion and deposition data in `output/surface.nc` for line segments where surface=1 in the geometry input config file
+
 # Monte Carlo 
 
 ## FIXED_SEEDS = 1;
